@@ -681,3 +681,31 @@ textarea {
     right: -45px;
   }
 }
+.map-legend {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pharmacy-pin {
+  color: #245283;
+}
+.rider-pin {
+  color: #9a4c14;
+}
+.delivery-pin {
+  color: #006553;
+}
+svg.pin {
+  box-sizing: content-box;
+  background: white;
+  padding: 4px;
+  border-color: currentColor;
+}

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import {
-  Activity,
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
@@ -330,7 +329,7 @@ export default function Desk() {
       <header className="top">
         <div className="brand">
           <span className="mark">
-            <Activity size={25} />
+            <img src="/medidash-mark.svg" width={36} height={36} alt="" />
           </span>
           MediDash<span className="bd">BD</span>
         </div>
