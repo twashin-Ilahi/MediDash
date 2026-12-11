@@ -1,0 +1,18 @@
+create schema if not exists desk;
+revoke all on schema desk from public;
+create table if not exists desk.branch(id text primary key, tenant text not null, name text not null, license text not null, lat float8 not null, lng float8 not null, active boolean not null default false);
+create table if not exists desk.actor(id text primary key,tenant text not null, role text not null check(role in ('patient','rider','admin')),name text not null,branch text references desk.branch,online boolean default false,lat float8,lng float8,seen bigint default 0);
+create table if not exists desk.session(token text primary key,actor text not null references desk.actor, expires bigint not null);
+create table if not exists desk.product(id text primary key,branch text not null references desk.branch,name text not null,generic text not null,form text not null,maker text not null,price integer not null check(price>0),stock integer not null check(stock>=0),rx boolean not null default true);
+create table if not exists desk.orders(id text primary key,patient text not null references desk.actor,branch text not null references desk.branch,rider text references desk.actor,status text not null,items jsonb not null,address text not null,lat float8 not null,lng float8 not null,subtotal integer not null,fee integer not null,minutes integer not null,created bigint not null,confirmed bigint,delivered bigint,cash integer,attachment text,custom text not null default '',request_key text not null, unique(patient,request_key));
+create table if not exists desk.offer(order_id text references desk.orders,id text references desk.actor,expires bigint not null,declined boolean default false,primary key(order_id,id));
+create unique index if not exists one_active_ride on desk.orders(rider) where status in ('assigned','picked');
+create table if not exists desk.receipt(order_id text primary key references desk.orders, verifier text unique not null,snapshot jsonb not null);
+create index if not exists orders_by_branch on desk.orders(branch,status);
+create index if not exists rider_offers on desk.offer(id,expires);
+create table if not exists desk.event(id bigint generated always as identity primary key,actor text not null,action text not null,order_id text,occurred timestamptz not null default current_timestamp);
+create table if not exists desk.rate(bucket text primary key, hits int not null, expires bigint not null);
+create table if not exists desk.incident(order_id text primary key references desk.orders,opened_by text not null references desk.actor,reason text not null,resolved boolean not null default false);
+create table if not exists desk.remittance(order_id text primary key references desk.orders,amount integer not null,received_by text not null references desk.actor,received_at timestamptz default current_timestamp);
+create table if not exists desk.rider_branch(rider text references desk.actor,branch text references desk.branch,primary key(rider,branch));
+alter table desk.orders add column if not exists tender integer not null default 0;

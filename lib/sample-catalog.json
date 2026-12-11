@@ -1,0 +1,514 @@
+[
+  {
+    "name": "Nolargy",
+    "generic": "Fexofenadine Hydrochloride",
+    "form": "180 mg · Tablet",
+    "maker": "Edruc Limited",
+    "price": 800,
+    "sourceId": "12128"
+  },
+  {
+    "name": "Motodon",
+    "generic": "Domperidone Maleate",
+    "form": "10 mg · Tablet",
+    "maker": "Medimet Pharmaceuticals Ltd.",
+    "price": 150,
+    "sourceId": "1602"
+  },
+  {
+    "name": "Emixef",
+    "generic": "Cefixime Trihydrate",
+    "form": "200 mg · Tablet",
+    "maker": "Incepta Pharmaceuticals Ltd.",
+    "price": 3500,
+    "sourceId": "30161"
+  },
+  {
+    "name": "Tysinor",
+    "generic": "Capecitabine",
+    "form": "500 mg · Tablet",
+    "maker": "Genvio Pharma Ltd.",
+    "price": 12000,
+    "sourceId": "18532"
+  },
+  {
+    "name": "Ostocal",
+    "generic": "Calcium Carbonate",
+    "form": "500 mg · Tablet",
+    "maker": "Eskayef Pharmaceuticals Ltd.",
+    "price": 400,
+    "sourceId": "14324"
+  },
+  {
+    "name": "Perkirol",
+    "generic": "Ropinirole",
+    "form": "2 mg · Tablet",
+    "maker": "Square Pharmaceuticals Ltd.",
+    "price": 604,
+    "sourceId": "5118"
+  },
+  {
+    "name": "Corzil",
+    "generic": "Azilsartan Medoxomil",
+    "form": "80 mg · Tablet",
+    "maker": "ACI Limited",
+    "price": 2200,
+    "sourceId": "27546"
+  },
+  {
+    "name": "G-Zinc",
+    "generic": "Zinc Sulfate Monohydrate",
+    "form": "20 mg · Tablet",
+    "maker": "Gonoshasthaya Pharma Ltd.",
+    "price": 100,
+    "sourceId": "14556"
+  },
+  {
+    "name": "Promef",
+    "generic": "Mudir [Aloe, Saffron, Ferrus sulphate]",
+    "form": "294.12 mg+58.82 mg+147.06 mg · Tablet",
+    "maker": "Hamdard Bangladesh",
+    "price": 500,
+    "sourceId": "29689"
+  },
+  {
+    "name": "Glucerin",
+    "generic": "Glucosamine Sulfate + Diacerein",
+    "form": "750 mg+50 mg · Tablet",
+    "maker": "Astra Biopharmaceuticals Ltd.",
+    "price": 1200,
+    "sourceId": "19790"
+  },
+  {
+    "name": "Velpanex",
+    "generic": "Sofosbuvir + Velpatasvir",
+    "form": "400 mg+100 mg · Tablet",
+    "maker": "Everest Pharmaceuticals Ltd.",
+    "price": 100,
+    "sourceId": "28847"
+  },
+  {
+    "name": "Fluver",
+    "generic": "Flunarizine",
+    "form": "10 mg · Tablet",
+    "maker": "ACI Limited",
+    "price": 502,
+    "sourceId": "10834"
+  },
+  {
+    "name": "Reumaflex",
+    "generic": "Hydroxychloroquine Sulphate",
+    "form": "200 mg · Tablet",
+    "maker": "Delta Pharma Ltd.",
+    "price": 1000,
+    "sourceId": "19232"
+  },
+  {
+    "name": "Metflu",
+    "generic": "Flupentixol + Melitracen",
+    "form": "0.5 mg+10 mg · Tablet",
+    "maker": "MST Pharma",
+    "price": 401,
+    "sourceId": "32068"
+  },
+  {
+    "name": "Azisan Plus",
+    "generic": "Azilsartan Medoxomil + Chlorthalidone",
+    "form": "40 mg+12.5 mg · Tablet",
+    "maker": "Renata Limited",
+    "price": 2200,
+    "sourceId": "29291"
+  },
+  {
+    "name": "Sandimmum Neoral",
+    "generic": "Cyclosporine",
+    "form": "25 mg · Capsule",
+    "maker": "Novartis (Bangladesh) Ltd.",
+    "price": 5922,
+    "sourceId": "13060"
+  },
+  {
+    "name": "Nok",
+    "generic": "Midazolam",
+    "form": "7.5 mg · Tablet",
+    "maker": "Doctor TIMS Pharmaceuticals Ltd.",
+    "price": 800,
+    "sourceId": "32547"
+  },
+  {
+    "name": "Dinafex",
+    "generic": "Fexofenadine Hydrochloride",
+    "form": "120 mg · Tablet",
+    "maker": "Eskayef Pharmaceuticals Ltd.",
+    "price": 800,
+    "sourceId": "12078"
+  },
+  {
+    "name": "Menorest",
+    "generic": "Tibolone",
+    "form": "2.5 mg · Tablet",
+    "maker": "Renata Limited",
+    "price": 2007,
+    "sourceId": "5928"
+  },
+  {
+    "name": "Fenitab",
+    "generic": "Sorafenib Tosylate",
+    "form": "200 mg · Tablet",
+    "maker": "Eskayef Pharmaceuticals Ltd.",
+    "price": 30000,
+    "sourceId": "29799"
+  },
+  {
+    "name": "Flunac",
+    "generic": "Fluconazole",
+    "form": "150 mg · Capsule",
+    "maker": "Drug International Ltd.",
+    "price": 2200,
+    "sourceId": "9890"
+  },
+  {
+    "name": "Danxit",
+    "generic": "Flupentixol + Melitracen",
+    "form": "0.5 mg+10 mg · Tablet",
+    "maker": "Astra Biopharmaceuticals Ltd.",
+    "price": 400,
+    "sourceId": "20437"
+  },
+  {
+    "name": "Docuset",
+    "generic": "Docusate Sodium (Oral)",
+    "form": "120 mg · Tablet",
+    "maker": "Opsonin Pharma Ltd.",
+    "price": 200,
+    "sourceId": "16444"
+  },
+  {
+    "name": "Apit",
+    "generic": "Megestrol Acetate",
+    "form": "160 mg · Tablet",
+    "maker": "Drug International Ltd.",
+    "price": 7500,
+    "sourceId": "28375"
+  },
+  {
+    "name": "Rebion",
+    "generic": "Vitamin B1, B6 & B12",
+    "form": "100 mg+200 mg+200 mcg · Tablet",
+    "maker": "Rephco Pharmaceuticals Ltd.",
+    "price": 833,
+    "sourceId": "13691"
+  },
+  {
+    "name": "Ceftiben",
+    "generic": "Ceftibuten Dihydrate",
+    "form": "400 mg · Capsule",
+    "maker": "Square Pharmaceuticals Ltd.",
+    "price": 12000,
+    "sourceId": "18976"
+  },
+  {
+    "name": "Glucoact",
+    "generic": "Gliclazide",
+    "form": "80 mg · Tablet",
+    "maker": "Veritas Pharmaceuticals Ltd.",
+    "price": 601,
+    "sourceId": "5273"
+  },
+  {
+    "name": "Olmezest",
+    "generic": "Olmesartan Medoxomil",
+    "form": "10 mg · Tablet",
+    "maker": "Sun Pharmaceutical Ltd.",
+    "price": 502,
+    "sourceId": "2786"
+  },
+  {
+    "name": "Maxlev",
+    "generic": "Levofloxacin Hemihydrate",
+    "form": "500 mg · Tablet",
+    "maker": "Novus Pharmaceuticals Ltd.",
+    "price": 1200,
+    "sourceId": "9510"
+  },
+  {
+    "name": "Simvatin",
+    "generic": "Simvastatin",
+    "form": "20 mg · Tablet",
+    "maker": "ACME Laboratories Ltd.",
+    "price": 1811,
+    "sourceId": "24499"
+  },
+  {
+    "name": "Telcardis Plus",
+    "generic": "Telmisartan + Hydrochlorothiazide",
+    "form": "40 mg+12.5 mg · Tablet",
+    "maker": "UniMed UniHealth",
+    "price": 1250,
+    "sourceId": "2999"
+  },
+  {
+    "name": "Tanpot Plus",
+    "generic": "Losartan Potassium + Hydrochlorothiazide",
+    "form": "50 mg+12.5 mg · Tablet",
+    "maker": "Innovative Pharma (Albion)",
+    "price": 944,
+    "sourceId": "27213"
+  },
+  {
+    "name": "Ostocal G",
+    "generic": "Calcium Carbonate [Coral source] + Vitamin D3",
+    "form": "500 mg+200 IU · Tablet",
+    "maker": "Eskayef Pharmaceuticals Ltd.",
+    "price": 1000,
+    "sourceId": "26783"
+  },
+  {
+    "name": "Spinofen",
+    "generic": "Baclofen",
+    "form": "10 mg · Tablet",
+    "maker": "Sharif Pharmaceuticals Ltd.",
+    "price": 803,
+    "sourceId": "11762"
+  },
+  {
+    "name": "Colipan",
+    "generic": "Hyoscine Butylbromide",
+    "form": "20 mg · Tablet",
+    "maker": "Medimet Pharmaceuticals Ltd.",
+    "price": 565,
+    "sourceId": "1359"
+  },
+  {
+    "name": "Flexidol",
+    "generic": "Aceclofenac",
+    "form": "100 mg · Tablet",
+    "maker": "Jenphar Bangladesh Ltd.",
+    "price": 300,
+    "sourceId": "17375"
+  },
+  {
+    "name": "Rheuma",
+    "generic": "Aceclofenac",
+    "form": "100 mg · Tablet",
+    "maker": "Mystic Pharmaceuticals Ltd.",
+    "price": 280,
+    "sourceId": "81"
+  },
+  {
+    "name": "Rupaver",
+    "generic": "Rupatadine Fumarate",
+    "form": "10 mg · Tablet",
+    "maker": "Veritas Pharmaceuticals Ltd.",
+    "price": 1200,
+    "sourceId": "31599"
+  },
+  {
+    "name": "Naprocid",
+    "generic": "Naproxen Sodium",
+    "form": "250 mg · Tablet",
+    "maker": "Gaco Pharmaceuticals Ltd.",
+    "price": 400,
+    "sourceId": "11439"
+  },
+  {
+    "name": "Noler",
+    "generic": "Cetirizine Hydrochloride",
+    "form": "10 mg · Tablet",
+    "maker": "Alco Pharma Ltd.",
+    "price": 251,
+    "sourceId": "11971"
+  },
+  {
+    "name": "Ivanor",
+    "generic": "Ivabradine",
+    "form": "5 mg · Tablet",
+    "maker": "Square Pharmaceuticals Ltd.",
+    "price": 2508,
+    "sourceId": "1277"
+  },
+  {
+    "name": "Mycin",
+    "generic": "Erythromycin (Oral)",
+    "form": "500 mg · Tablet",
+    "maker": "Ambee Pharmaceuticals Ltd.",
+    "price": 803,
+    "sourceId": "8509"
+  },
+  {
+    "name": "Diadap",
+    "generic": "Dapagliflozin Propanediol",
+    "form": "5 mg · Tablet",
+    "maker": "Opsonin Pharma Ltd.",
+    "price": 1600,
+    "sourceId": "19667"
+  },
+  {
+    "name": "Vexotil",
+    "generic": "Cefuroxime Axetil",
+    "form": "250 mg · Tablet",
+    "maker": "Organic Health Care Ltd.",
+    "price": 2508,
+    "sourceId": "7358"
+  },
+  {
+    "name": "Dudon",
+    "generic": "Domperidone Maleate",
+    "form": "10 mg · Tablet",
+    "maker": "Kumudini Pharma Ltd.",
+    "price": 200,
+    "sourceId": "1569"
+  },
+  {
+    "name": "Cerox-A",
+    "generic": "Cefuroxime Axetil",
+    "form": "250 mg · Tablet",
+    "maker": "ACI Limited",
+    "price": 2517,
+    "sourceId": "7213"
+  },
+  {
+    "name": "Phylopen",
+    "generic": "Flucloxacillin Sodium",
+    "form": "250 mg · Capsule",
+    "maker": "Square Pharmaceuticals Ltd.",
+    "price": 554,
+    "sourceId": "6374"
+  },
+  {
+    "name": "Apeclo",
+    "generic": "Aceclofenac",
+    "form": "100 mg · Tablet",
+    "maker": "Apex Pharmaceuticals Ltd.",
+    "price": 300,
+    "sourceId": "30"
+  },
+  {
+    "name": "Ivaten",
+    "generic": "Ivabradine",
+    "form": "7.5 mg · Tablet",
+    "maker": "Drug International Ltd.",
+    "price": 3515,
+    "sourceId": "1280"
+  },
+  {
+    "name": "Duoblock",
+    "generic": "Amlodipine Besilate + Olmesartan Medoxomil",
+    "form": "5 mg+40 mg · Tablet",
+    "maker": "Aristopharma Ltd.",
+    "price": 1700,
+    "sourceId": "17758"
+  },
+  {
+    "name": "Ransys AM",
+    "generic": "Amlodipine Besilate + Olmesartan Medoxomil",
+    "form": "5 mg+40 mg · Tablet",
+    "maker": "Healthcare Pharmaceuticals Ltd.",
+    "price": 1500,
+    "sourceId": "26855"
+  },
+  {
+    "name": "AZ",
+    "generic": "Azithromycin Dihydrate",
+    "form": "250 mg · Capsule",
+    "maker": "Aristopharma Ltd.",
+    "price": 2500,
+    "sourceId": "8558"
+  },
+  {
+    "name": "Apemilast",
+    "generic": "Apremilast",
+    "form": "10 mg · Tablet",
+    "maker": "Healthcare Pharmaceuticals Ltd.",
+    "price": 2500,
+    "sourceId": "29137"
+  },
+  {
+    "name": "Clarith",
+    "generic": "Clarithromycin",
+    "form": "500 mg · Tablet",
+    "maker": "Ibn Sina Pharmaceuticals Ltd.",
+    "price": 3000,
+    "sourceId": "19377"
+  },
+  {
+    "name": "Senride",
+    "generic": "Glimepiride",
+    "form": "1 mg · Tablet",
+    "maker": "Navana Pharmaceuticals Ltd.",
+    "price": 575,
+    "sourceId": "5344"
+  },
+  {
+    "name": "Afuvin",
+    "generic": "Griseofulvin [Microsize]",
+    "form": "500 mg · Tablet",
+    "maker": "Ambee Pharmaceuticals Ltd.",
+    "price": 532,
+    "sourceId": "28011"
+  },
+  {
+    "name": "Prelizer",
+    "generic": "Bisoprolol Hemifumarate",
+    "form": "5 mg · Tablet",
+    "maker": "Radiant Pharmaceuticals Ltd.",
+    "price": 1000,
+    "sourceId": "29356"
+  },
+  {
+    "name": "Adlock",
+    "generic": "Propranolol Hydrochloride",
+    "form": "40 mg · Tablet",
+    "maker": "Sonear Laboratories Ltd.",
+    "price": 170,
+    "sourceId": "2463"
+  },
+  {
+    "name": "Virlon Plus",
+    "generic": "Amlodipine Besilate + Atenolol",
+    "form": "5 mg+50 mg · Tablet",
+    "maker": "Virgo Pharmaceuticals Ltd.",
+    "price": 450,
+    "sourceId": "16537"
+  },
+  {
+    "name": "Naxo",
+    "generic": "Naproxen Sodium",
+    "form": "250 mg · Tablet",
+    "maker": "Navana Pharmaceuticals Ltd.",
+    "price": 402,
+    "sourceId": "11468"
+  },
+  {
+    "name": "Viglimet",
+    "generic": "Vildagliptin + Metformin Hydrochloride",
+    "form": "50 mg+500 mg · Tablet",
+    "maker": "Square Pharmaceuticals Ltd.",
+    "price": 1800,
+    "sourceId": "5713"
+  },
+  {
+    "name": "Calcical-D",
+    "generic": "Calcium Carbonate [Elemental source] + Vitamin D3",
+    "form": "500 mg+200 IU · Tablet",
+    "maker": "Techno Drugs Ltd.",
+    "price": 494,
+    "sourceId": "14415"
+  },
+  {
+    "name": "A-Care",
+    "generic": "Betacarotene + Vitamin C + Vitamin E",
+    "form": "6 mg+200 mg+50 mg · Tablet",
+    "maker": "Asiatic Laboratories Ltd.",
+    "price": 250,
+    "sourceId": "14006"
+  },
+  {
+    "name": "Arulina",
+    "generic": "Spirulina",
+    "form": "500 mg · Capsule",
+    "maker": "Aristopharma Ltd.",
+    "price": 1200,
+    "sourceId": "31922"
+  }
+]

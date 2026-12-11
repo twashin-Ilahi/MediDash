@@ -1,0 +1,12 @@
+alter table desk.actor add column if not exists finance boolean not null default false;
+alter table desk.actor add column if not exists sample_at bigint not null default 0;
+alter table desk.actor add column if not exists accuracy float8;
+alter table desk.product add column if not exists lot text;
+alter table desk.product add column if not exists recalled boolean not null default false;
+create table if not exists desk.recall(product text primary key references desk.product,branch text not null references desk.branch,lot text,reason text not null,issued_by text not null references desk.actor,issued_at timestamptz not null default now());
+create table if not exists desk.exposure(order_id text references desk.orders,product text references desk.recall, primary key(order_id,product));
+create table if not exists desk.return_case(order_id text primary key references desk.orders,stage text not null check(stage in ('requested','approved','collected','quarantined','closed','declined')),reason text not null,refund integer not null default 0 check(refund>=0),reference text,opened bigint not null);
+create table if not exists desk.payout(id text primary key,branch text not null references desk.branch,amount bigint not null check(amount>0),recipient text not null,voucher text not null,actor text not null references desk.actor,issued_at timestamptz default now(),unique(branch,voucher));
+create table if not exists desk.partner_entry(order_id text references desk.orders,kind text check(kind in ('sale','refund')),branch text not null references desk.branch,amount bigint not null,payout text references desk.payout,primary key(order_id,kind));
+create index if not exists unsettled_partner_entries on desk.partner_entry(branch) where payout is null;
+insert into desk.partner_entry(order_id,kind,branch,amount) select o.id,'sale',o.branch,o.subtotal from desk.remittance r join desk.orders o on o.id=r.order_id on conflict do nothing;
