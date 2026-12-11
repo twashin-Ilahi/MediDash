@@ -25,6 +25,7 @@ import dynamic from "next/dynamic";
 const DeliveryMap = dynamic(() => import("./map"), { ssr: false });
 import Tracking from "./tracking";
 import { BranchOperations, ReturnPanel } from "./operations";
+import { normalizeBangladeshPhone } from "../lib/profile";
 import Install from "./install";
 import Coverage from "./coverage";
 type Row = Record<string, any>;
@@ -80,6 +81,8 @@ async function api(cmd?: string, data: Row = {}) {
   return v;
 }
 export default function Desk() {
+  const [fullName, setFullName] = useState("");
+  const [mobile, setMobile] = useState("");
   const [tender, tenderSet] = useState(0);
   const [stockFile, SF] = useState(""),
     [stockMsg, SM] = useState(""),
@@ -199,6 +202,9 @@ export default function Desk() {
     }
   }
   async function enter(r: string) {
+    const signupPhone = authMode ? normalizeBangladeshPhone(mobile) : null;
+    if (!state.demo && authMode && (!signupPhone || fullName.trim().length < 2))
+      throw Error("PROFILE");
     let v;
     if (state.demo) v = await api("demo", { role: r });
     else {
@@ -221,7 +227,13 @@ export default function Desk() {
             type: "sms",
           })
         : authMode === "register"
-          ? await client.auth.signUp({ email, password: pass })
+          ? await client.auth.signUp({
+              email,
+              password: pass,
+              options: {
+                data: { full_name: fullName.trim(), mobile_phone: signupPhone },
+              },
+            })
           : await client.auth.signInWithPassword({ email, password: pass });
       if (!result.data.session) throw Error(result.error ? "LOGIN" : "EMAIL");
       v = await api("login", { token: result.data.session.access_token });
@@ -288,6 +300,10 @@ export default function Desk() {
     await sync();
   }
   const errors: Record<string, [string, string]> = {
+    PROFILE: [
+      "Enter your full name and a valid Bangladeshi mobile number.",
+      "পূর্ণ নাম ও বৈধ বাংলাদেশি মোবাইল নম্বর দিন।",
+    ],
     LOGIN: ["Check your sign-in details.", "লগইন তথ্য যাচাই করুন।"],
     EMAIL: [
       "Check your email to verify your account.",
@@ -436,7 +452,7 @@ export default function Desk() {
                       {t("Sign up", "অ্যাকাউন্ট খুলুন")}
                     </button>
                   </div>
-                  {state.demo ? (
+                  {state.demo && !authMode ? (
                     <p>
                       {t(
                         "Account registration and sign-in use the hosted Supabase service. Open a demo workspace below to try MediDash.",
@@ -450,20 +466,48 @@ export default function Desk() {
                         void act(() => enter(role));
                       }}
                     >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          AM("");
-                          PM(!phoneMode);
-                          OS(false);
-                          M("");
-                          W("");
-                        }}
-                      >
-                        {phoneMode
-                          ? t("Use email", "ইমেইল ব্যবহার করুন")
-                          : t("Use phone OTP", "ফোন ওটিপি ব্যবহার করুন")}
-                      </button>
+                      {authMode && (
+                        <>
+                          <label>
+                            {t("Full name", "পূর্ণ নাম")}
+                            <input
+                              required
+                              minLength={2}
+                              maxLength={100}
+                              autoComplete="name"
+                              value={fullName}
+                              onChange={(e) => setFullName(e.target.value)}
+                            />
+                          </label>
+                          <label>
+                            {t("Mobile number", "মোবাইল নম্বর")}
+                            <input
+                              required
+                              type="tel"
+                              autoComplete="tel"
+                              placeholder="01XXXXXXXXX"
+                              value={mobile}
+                              onChange={(e) => setMobile(e.target.value)}
+                            />
+                          </label>
+                        </>
+                      )}
+                      {!authMode && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            AM("");
+                            PM(!phoneMode);
+                            OS(false);
+                            M("");
+                            W("");
+                          }}
+                        >
+                          {phoneMode
+                            ? t("Use email", "ইমেইল ব্যবহার করুন")
+                            : t("Use phone OTP", "ফোন ওটিপি ব্যবহার করুন")}
+                        </button>
+                      )}
                       <input
                         required
                         type={phoneMode ? "tel" : "email"}
@@ -471,7 +515,7 @@ export default function Desk() {
                         aria-label={
                           phoneMode ? t("Phone", "ফোন") : t("Email", "ইমেইল")
                         }
-                        placeholder={phoneMode ? "+880…" : "Email"}
+                        placeholder={phoneMode ? "+880…" : t("Email", "ইমেইল")}
                         value={email}
                         onChange={(e) => M(e.target.value)}
                       />
@@ -486,7 +530,11 @@ export default function Desk() {
                                 ? "new-password"
                                 : "current-password"
                           }
-                          aria-label="Password or OTP"
+                          aria-label={
+                            phoneMode
+                              ? t("Verification code", "যাচাইকরণ কোড")
+                              : t("Password", "পাসওয়ার্ড")
+                          }
                           placeholder={
                             phoneMode ? "OTP" : t("Password", "পাসওয়ার্ড")
                           }
@@ -496,7 +544,7 @@ export default function Desk() {
                       )}
                       <button
                         className="primary wide"
-                        disabled={busy}
+                        disabled={busy || state.demo}
                         type="submit"
                       >
                         {phoneMode && !otpSent
@@ -505,6 +553,14 @@ export default function Desk() {
                             ? t("Create account", "অ্যাকাউন্ট তৈরি করুন")
                             : t("Sign in", "সাইন ইন")}
                       </button>
+                      {state.demo && (
+                        <p>
+                          {t(
+                            "Account creation is available on the hosted service.",
+                            "হোস্ট করা সেবায় অ্যাকাউন্ট তৈরি করা যায়।",
+                          )}
+                        </p>
+                      )}
                     </form>
                   )}
                 </>
@@ -576,7 +632,25 @@ export default function Desk() {
                       : t("Pharmacy desk", "ফার্মেসি ডেস্ক")}
                 </h1>
               </div>
-              <span className="who">{state.actor?.name}</span>
+              {patient ? (
+                <details className="account">
+                  <summary>{t("My account", "আমার অ্যাকাউন্ট")}</summary>
+                  <dl>
+                    <dt>{t("Full name", "পূর্ণ নাম")}</dt>
+                    <dd>{state.actor.name}</dd>
+                    <dt>{t("Mobile number", "মোবাইল নম্বর")}</dt>
+                    <dd>
+                      {state.actor.phone ? (
+                        <bdi>{state.actor.phone}</bdi>
+                      ) : (
+                        t("No mobile number on file", "মোবাইল নম্বর সংরক্ষিত নেই")
+                      )}
+                    </dd>
+                  </dl>
+                </details>
+              ) : (
+                <span className="who">{state.actor?.name}</span>
+              )}
             </div>
             {patient && (
               <nav>

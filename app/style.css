@@ -709,3 +709,19 @@ svg.pin {
   padding: 4px;
   border-color: currentColor;
 }
+
+.account {
+  max-width: 14rem;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.account dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.account dd {
+  margin: 4px 0 10px;
+  overflow-wrap: anywhere;
+}

@@ -29,7 +29,7 @@ The pharmacy catalog panel can also preview a fixed, partner-authorized source s
 Provide access through your hosting and Supabase project roles, and enter secret values in the deployment secret store.
 
 - Supabase project URL and anon/publishable key as NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
-- TLS PostgreSQL connection string for the restricted runtime role as DATABASE_URL. For a transaction pooler, also supply TRACKING_DATABASE_URL using a direct or session-mode connection for LISTEN. Apply migrations 001–003 with a separate migration role.
+- TLS PostgreSQL connection string for the restricted runtime role as DATABASE_URL. For a transaction pooler, also supply TRACKING_DATABASE_URL using a direct or session-mode connection for LISTEN. Apply migrations 001–004 with a separate migration role.
 - Supabase server-only service-role key as SUPABASE_SERVICE_ROLE_KEY for private prescription storage.
 - Google Cloud browser Maps key, Map ID, and server Routes/Geocoding key as NEXT_PUBLIC_GOOGLE_MAPS_API_KEY, NEXT_PUBLIC_GOOGLE_MAP_ID and GOOGLE_MAPS_SERVER_API_KEY.
 - Production HTTPS hostname as APP_ORIGIN and a generated secret shared by the app and dispatch worker as DISPATCH_WORKER_TOKEN.

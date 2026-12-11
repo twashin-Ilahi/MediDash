@@ -69,6 +69,12 @@ async function open() {
       "utf8",
     ),
   );
+  await db.exec(
+    await readFile(
+      join(process.cwd(), "supabase/migrations/004_patient_phone.sql"),
+      "utf8",
+    ),
+  );
   return {
     transaction: async <T>(fn: (q: Tx) => Promise<T>) =>
       db.transaction((t) => fn(t as Tx)),

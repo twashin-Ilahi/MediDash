@@ -1,3 +1,4 @@
+import { normalizeBangladeshPhone } from "../../../lib/profile";
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -159,9 +160,23 @@ async function run(req: NextRequest) {
         need(auth.ok, "LOGIN", 401);
         const u = await auth.json();
         const id = z.uuid().parse(u.id);
+        const name = z
+          .string()
+          .trim()
+          .min(2)
+          .max(100)
+          .safeParse(u.user_metadata?.full_name);
+        const phone =
+          normalizeBangladeshPhone(
+            u.phone?.startsWith("880") ? "+" + u.phone : u.phone,
+          ) ?? normalizeBangladeshPhone(u.user_metadata?.mobile_phone);
         await q.query(
-          "insert into desk.actor(id,tenant,role,name) values($1,'live','patient',$2) on conflict do nothing",
-          [id, u.email?.split("@")[0] || "Patient"],
+          "insert into desk.actor(id,tenant,role,name,phone) values($1,'live','patient',$2,$3) on conflict do nothing",
+          [
+            id,
+            name.success ? name.data : u.email?.split("@")[0] || "Patient",
+            phone,
+          ],
         );
         a = await one(q, "select * from desk.actor where id=$1", [id]);
       }
@@ -218,6 +233,7 @@ async function run(req: NextRequest) {
           role: a.role,
           online: a.online,
           finance: a.finance,
+          phone: a.role === "patient" ? a.phone : null,
         },
         products,
         orders: list,
